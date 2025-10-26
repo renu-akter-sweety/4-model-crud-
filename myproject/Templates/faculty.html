@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block body %}
+<body>
+
+<h2>faculty</h2>
+
+<form action="" method="POST">
+    {% csrf_token %}
+  <label for="fname"> faculty_name</label>
+  <input type="text" id="fname" name="faculty_name" placeholder="Your faculty_name..">
+
+  <label for="lname">designation</label>
+  <input type="text" id="lname" name="designation" placeholder="Your designation..">
+    <label for="fname"> phone</label><br>
+  <input type="tel" id="fname" name="phone" placeholder="Your phone..">
+
+  <label for="lname"> email</label>
+  <input type="email" id="lname" name="email" placeholder="Your email ..">
+
+
+  
+  <input type="submit" value="Submit">
+</form>
+<table>
+<table>
+  <tr>
+    <th>faculty_name</th>
+    <th>designation</th>
+    <th>phone</th>
+    <th>email</th>
+    <th>action</th>
+  </tr>
+  {% for i in faculty_data %}
+  <tr>
+    <td>{{i.faculty_name}}</td>
+    <td>{{i.designation}}</td>
+    <td>{{i.phone}}</td>
+    <td>{{i.email}}</td>
+    <td>
+      <a href="">edit</a>
+      <a href="">delete</a>
+    </td>
+  </tr>
+{% endfor %}
+</table>
+</table>
+
+</body>
+{% endblock body %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block body %}
+<body>
+
+<h2>Student</h2>
+
+<form action="" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+  <label for="fname">First Name</label>
+  <input type="text" id="fname" name="first_name" placeholder="Your name..">
+
+  <label for="lname">Last Name</label>
+  <input type="text" id="lname" name="last_name" placeholder="Your last name..">
+    <label for="fname">admission_date </label>
+  <input type="date" id="fname" name="admission_date" placeholder="Your name..">
+
+  <label for="lname">image</label>
+  <input type="file" id="lname" name="image" placeholder="Your image ..">
+  
+  <input type="submit" value="Submit">
+</form>
+<table>
+<table>
+  <tr>
+    <th>First Name</th>
+    <th>Last Name</th>
+    <th>admission_date</th>
+    <th>image</th>
+    <th>action</th>
+  </tr>
+  {% for i in student_data %}
+  <tr>
+    <td>{{i.first_name}}</td>
+    <td>{{i.last_name}}</td>
+    <td>{{i.admission_date}}</td>
+    <td>
+        
+    {% if i.image %}
+  <img src="{{ i.image.url }}" width="100" height="100" alt="">
+{% endif %}
+
+    </td>
+        <td>
+      <a href="{% url "editstudenturl" i.id %}">edit</a>
+      <a href="{% url "deletestudenturl" i.id %}">delete</a>
+    </td>
+  </tr>
+{% endfor %}
+</table>
+
+
+</body>
+{% endblock body %}

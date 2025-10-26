@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block body %}
+<body>
+
+<h2>Department</h2>
+
+<form action="" method="POST">
+    {% csrf_token %}
+  <label for="fname">dept_name </label>
+  <input type="text" id="fname" name="dept_name" placeholder="Your dept_name..">
+
+  <label for="lname">dept_head </label>
+  <input type="text" id="lname" name="dept_head" placeholder="Your dept_head ..">
+    <label for="fname">description </label>
+  <input type="text" id="fname" name="description" placeholder="Your description..">
+
+ 
+  <input type="submit" value="Submit">
+</form>
+<table>
+  <tr>
+    <th>dept_name</th>
+    <th>dept_head</th>
+    <th>description</th>
+    <th>action</th>
+  </tr>
+  {% for i in dept_data %}
+  <tr>
+    <td>{{i.dept_name}} </td>
+    <td>{{i.dept_head}}</td>
+    <td>{{i.description}}</td>
+        <td>
+      <a href="">edit</a>
+      <a href="">delete</a>
+    </td>
+  </tr>
+{% endfor %}
+</table>
+
+</body>
+{% endblock body %}

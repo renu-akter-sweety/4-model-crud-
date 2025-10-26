@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block body %}
+<body>
+
+<h2>Subject</h2>
+
+<form action="" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+  <label for="fname">First Name</label>
+  <input type="text" value="{{ student_data.first_name}}" id="fname" name="first_name" placeholder="Your name..">
+
+  <label for="lname">Last Name</label>
+  <input type="text"  value="{{ student_data.last_name}}" id="lname" name="last_name" placeholder="Your last name..">
+    <label for="fname">admission_date </label>
+  <input type="date" id="fname" name="admission_date" placeholder="Your name..">
+
+  <label for="lname">image</label>
+  <input type="file"  value="{{ student_data.image}}" id="lname" name="image" placeholder="Your image ..">
+  
+  <input type="submit" value="Submit">
+</form>
+
+
+
+</body>
+{% endblock body %}
